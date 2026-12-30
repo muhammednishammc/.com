@@ -149,13 +149,35 @@ footer address{display:flex;flex-wrap:wrap;gap:1.4em 5vw;margin-top:2em;font-sty
 footer address small{display:block;margin-bottom:.3em}
 footer address a{font-size:clamp(17px,2.05vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere}
 footer address div{min-width:0}
+.proj p:not(.q)+p:not(.tags){margin-top:1em}
+#case-studies{border-block:1px solid var(--line)}
+.study{border-top:1px solid var(--line)}
+.study summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:7% 1fr auto 2.2em;align-items:center;gap:1em;padding:1.6em 0}
+.study summary::-webkit-details-marker{display:none}
+.case-num,.case-title small{font-size:.88em;color:#595959;font-variant-numeric:tabular-nums}
+.case-title strong{font-size:clamp(26px,3vw,64px);font-weight:500;line-height:1.1;letter-spacing:-.05em}
+.case-title small{display:block;margin-top:.4em}
+.case-topic{font-size:.9em}
+.toggle{display:grid;place-items:center;width:2.2em;aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.toggle:before{content:"+";font-size:1.4em;line-height:1}
+.study[open] .toggle,.study summary:hover .toggle{background:var(--ink);color:white}
+.study[open] .toggle:before{content:"−"}
+.case-content{display:grid;grid-template-columns:44% 51%;justify-content:space-between;align-items:start;margin:0 0 3em calc(7% + 1em)}
+.case-content h3{font-size:clamp(25px,2.55vw,60px);line-height:1.13;margin:0 0 1em;letter-spacing:-.045em}
+.case-content h4{font-size:1.06em;font-weight:600;margin-bottom:.4em;letter-spacing:-.025em}
+.case-content p+h4{margin-top:1.4em}
+.case-review{padding:clamp(20px,2.5vw,60px);border-radius:var(--radius);background:var(--soft)}
+.case-review a{display:inline-block;margin-top:1.8em;text-decoration:underline;text-underline-offset:.22em;font-size:.9em}
+@media(min-width:761px) and (max-width:1100px){nav ul{gap:1.65vw}}
+@media(max-width:820px){.case-content{grid-template-columns:100%;gap:1.5em;margin:0 0 2em}.study summary{grid-template-columns:auto 1fr auto;gap:.75em}.case-topic{display:none}.case-title small{font-size:.8em}#case-studies .head{flex-direction:column;align-items:start}#case-studies .head>p{width:auto}}
+@media(max-width:760px){:root{--h:99px}nav ul{gap:0;font-size:clamp(10px,3.08vw,13px)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="#top" aria-label="Muhammed Nisham, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H24V24H0Z M4 4V20H20V16H8V4Z M14 4H20V10H14Z"/></svg><span>Muhammed Nisham</span></a>
-<nav aria-label="Sections"><ul><li><a href="#experience">Experience</a></li><li><a href="#journey">Journey</a></li><li><a href="#project">Project</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav aria-label="Sections"><ul><li><a href="#experience">Experience</a></li><li><a href="#journey">Journey</a></li><li><a href="#project">Project</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 </div></header>
 <main id="main">
 <div class="wrap" id="top">
@@ -204,11 +226,28 @@ footer address div{min-width:0}
 </ol></div></div></section>
 
 <section class="wrap split" id="project"><div class="art" aria-hidden="true"><canvas></canvas></div><div class="proj"><h2>Project</h2>
-<p class="eyebrow">Fire &amp; Safety Engineering · Academic project</p><h3>RFID monitoring for workshop tools</h3>
-<p class="q">How can workshop managers identify gaps in protective glove use across repeated tool operations?</p>
-<p>I designed and built a prototype that pairs an RFID tag on a glove with a reader on a workshop tool. A NodeMCU controller records whether the tag is present each time the tool operates. The log gives supervisors a way to identify repeated missed detections and investigate their cause. Tag proximity alone cannot confirm that the operator wore the glove correctly.</p>
+<p class="eyebrow">Fire &amp; Safety Engineering · Academic project</p><h3>Tools and PPE Pair Checking System</h3>
+<p class="q">Does each hand tool have the right personal protective equipment (PPE) for the task?</p>
+<p>I designed the system to cover every hand tool in a workshop inventory. Each tool is linked to a task-specific PPE list based on the risk assessment. The same tool can have different requirements depending on the material, work environment and hazards involved.</p>
+<p>For a chisel, the system can check for eye protection against flying fragments. For hand shears, the list can include protection against sharp sheet edges as well as eye hazards. The design compares detected tags with the full PPE list and flags any missing items for review.</p>
+<p>I built the prototype using RFID and a NodeMCU controller programmed in Embedded C. It demonstrated the pairing logic with a tagged glove and a tool reader. The system can record tag detection, but it cannot confirm correct fit, condition or use.</p>
 <p class="eyebrow tags"><span>RFID</span><span>NodeMCU</span><span>Embedded C</span></p></div></section>
 
+<section class="wrap split" id="case-studies" aria-labelledby="cases-heading">
+<div class="head"><div><p class="eyebrow">Process &amp; Technical Safety</p><h2 id="cases-heading">Case Studies</h2></div><p>Three independent reviews of published incident findings. Each examines a decision I would challenge as a project lead and the evidence I would request before proceeding.</p></div>
+<details class="study" open>
+<summary><span class="case-num">01</span><span class="case-title"><strong>Bhopal</strong><small>India · 3 December 1984</small></span><span class="case-topic">Toxic release</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="case-content"><div><h3>Which safeguards were still available?</h3><h4>Incident findings</h4><p>Water entered a methyl isocyanate storage tank at Union Carbide’s Bhopal plant. A runaway reaction raised the temperature and pressure until toxic vapour escaped through the relief system and spread into nearby communities.</p><h4>Why the controls failed</h4><p>Refrigeration, the vent gas scrubber and the flare were out of service. The high-temperature alarm had also been disconnected when refrigeration was withdrawn. One change had removed both a means of controlling temperature and a warning that it was rising.</p></div>
+<div class="case-review"><h4>My approach as project lead</h4><p>I would first challenge how much hazardous material the process needs to store. For the remaining inventory, I would bring operations, maintenance and engineering together to review the combined effect of each outage. A management of change review should identify which safeguards remain independent, what would require shutdown and how nearby communities would receive a warning.</p><h4>Evidence I would request</h4><p>A register of unavailable safeguards, test records for the remaining protections and evidence that emergency alerts can reach people beyond the plant boundary.</p><a href="https://www.icheme.org/media/14094/bhopal-incident-summary-03-dec-84.pdf" target="_blank" rel="noopener">IChemE incident summary (PDF) ↗</a></div></div></details>
+<details class="study">
+<summary><span class="case-num">02</span><span class="case-title"><strong>BP Texas City</strong><small>Texas, USA · 23 March 2005</small></span><span class="case-topic">Start-up safety</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="case-content"><div><h3>What evidence should a restart require?</h3><h4>Incident findings</h4><p>During the restart of an isomerisation unit, a distillation tower overfilled and became overpressurised. Hydrocarbons discharged through an atmospheric vent stack and ignited. The explosions killed 15 workers and injured 180. Many victims were in or near temporary work trailers.</p><h4>Why the controls failed</h4><p>Supervisors knew of problems with the level transmitter before start-up. The blowdown system discharged flammable material to atmosphere, and occupied trailers stood close to the release point. Each decision increased either the likelihood of a release or its human consequences.</p></div>
+<div class="case-review"><h4>My approach as project lead</h4><p>I would make reliable level measurement a condition for restart. If instrument readings conflict with the volumes entering and leaving the tower, the team should pause and resolve the discrepancy. I would also ask engineering to assess a closed relief system and review temporary building locations before the team authorises restart.</p><h4>Evidence I would request</h4><p>Functional test results for level instruments and alarms, a documented review of the relief system and a current plan showing occupied buildings against the assessed blast zones.</p><a href="https://www.csb.gov/bp-america-texas-city-refinery-explosion/" target="_blank" rel="noopener">US Chemical Safety Board investigation ↗</a></div></div></details>
+<details class="study">
+<summary><span class="case-num">03</span><span class="case-title"><strong>Chevron Richmond</strong><small>California, USA · 6 August 2012</small></span><span class="case-topic">Mechanical integrity</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="case-content"><div><h3>Did the inspection data cover the weakest component?</h3><h4>Incident findings</h4><p>A carbon steel pipe in the refinery’s crude unit ruptured after sulfidation corrosion thinned its wall. Hot hydrocarbons escaped, forming a large flammable vapour cloud that ignited.</p><h4>Why the controls failed</h4><p>The failed pipe contained less silicon than many of the fittings used to estimate corrosion rates. In this service, the low-silicon steel corroded faster. Measurements from the fittings gave an overly optimistic picture of the pipe’s remaining life.</p></div>
+<div class="case-review"><h4>My approach as project lead</h4><p>Before accepting a decision to defer replacement, I would ask the inspection team to map each thickness reading to the component and material it represents. Where material composition is uncertain, I would prioritise further examination and compare the remaining service life with the next planned shutdown.</p><h4>Evidence I would request</h4><p>A component-level thickness map, material records, remaining-life estimates and an engineering decision on whether to replace vulnerable sections with a more resistant alloy.</p><a href="https://www.csb.gov/recommendations/csb-investigations-mechanical-integrity/" target="_blank" rel="noopener">US Chemical Safety Board mechanical integrity review ↗</a></div></div></details>
+</section>
 <section class="wrap split" id="credentials"><h2>Credentials</h2><ul class="creds">
 <li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6Z M8 11L11 14L16 9"/></svg><b>Graduate Safety Practitioner (GSP)</b><span>Board of Certified Safety Professionals · 2024–2030</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 3H21V18H3Z M7 8H17M7 12H13M9 18V22L12 20L15 22V18"/></svg><b>International General Certificate (IGC)</b><span>NEBOSH · Occupational Health and Safety</span></li>
@@ -312,4 +351,3 @@ document.querySelectorAll('canvas').forEach((canvas,k)=>{
 })();
 </script></body>
 </html>
-
